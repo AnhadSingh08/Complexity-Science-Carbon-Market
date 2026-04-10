@@ -1,0 +1,188 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{booktabs}
+
+\geometry{margin=1in}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    \includegraphics[width=0.4\textwidth]{Indian_Institute_of_Technology_Delhi_Logo.svg.png}
+    
+    \vspace{1.5cm}
+    
+    {\scshape\LARGE Indian Institute of Technology Delhi \par}
+    \vspace{0.5cm}
+    {\scshape\Large Department of Chemical Engineering\par}
+    
+    \vspace{2cm}
+    
+    {\huge\bfseries Self-Organized Criticality in Industrial Carbon Markets: \\ \vspace{0.3cm} \Large A Complex Systems Approach\par}
+    
+    \vspace{1.5cm}
+    
+    {\Large\bfseries ANHAD SINGH \par}
+    
+    
+    {\large \today\par}
+\end{titlepage}
+
+\begin{abstract}
+This paper investigates the emergence of Self-Organized Criticality (SOC) within a simulated Cap-and-Trade carbon market for chemical manufacturing. By modeling 50 interconnected industrial plants with varying carbon intensities, we observe how micro-level trading strategies generate macro-level systemic instability. A continuous regulatory reduction in carbon allowances (the slow driving force) coupled with year-end compliance bankruptcies (the fast relaxation mechanism) forces the market into a critical state. Statistical analysis of bankruptcy events over thousands of simulated days reveals a fat-tailed frequency distribution. The resulting log-log plot demonstrates a clear power-law relationship ($P(s) \propto s^{-3.01}$ with an $R^2$ of 0.925), confirming that liquidity-driven systemic failures in environmental markets possess no characteristic scale.
+\end{abstract}
+
+\section{Introduction}
+Classical economic models frequently treat markets as systems trending toward rational equilibrium. However, modern heavy-industry carbon markets—such as the European Union Emissions Trading System (EU ETS)—function as Complex Adaptive Systems (CAS). In these systems, regulatory frameworks impose absolute price ceilings via penalty taxes, while heterogeneous agents (e.g., specialty chemical plants) continuously adapt their trading behavior to survive. 
+
+This simulated Cap-and-Trade carbon market serves as an ideal candidate for applying complexity science because it fundamentally lacks a stable equilibrium. As the central regulatory authority artificially shrinks the supply of carbon credits to force green transitions, clean plants hoard liquidity (banking credits), while dirty plants panic-bid to avoid ruinous year-end fines. The resulting non-linear interactions, bid-ask spread expansions, and liquidity squeezes create an environment ripe for catastrophic, systemic cascading failures.
+
+\section{System Description}
+The system models 50 manufacturing plants, interacting via an institutional block-trading matching engine. The complexity of the system is defined by three core components:
+
+\subsection{Noise}
+The system is injected with continuous thermodynamic and economic noise. Production is not static; daily factory output fluctuates with a simulated $\pm 3\%$ volatility. Additionally, the initial configuration is deeply unequal, with plants randomly assigned varying carbon intensities (ranging from 0.5 to 5.5 tonnes of $CO_2$ per unit of product). This underlying randomness ensures that the exact timing and magnitude of a systemic liquidity crisis remains unpredictable.
+
+\subsection{Connectivity}
+The agents are hyper-connected through a centralized order book. No plant operates in isolation. A decision by a massive, clean plant to withhold 50,000 carbon credits from the market instantly alters the global clearing price. This structural illiquidity directly impacts the algorithmic bidding matrices of fragile plants across the entire grid, transmitting local hoarding behavior into systemic price shocks. 
+
+\subsection{Avalanche}
+In this model, an "avalanche" is defined as a mass year-end bankruptcy event. As the regulatory penalty tax compounds, dirty plants are forced to aggressively bid for scarce credits, draining their capital reserves. When their balance sheets fail, they default and are liquidated (removed from the grid). This event forces a violent recalculation of the total market capacity and shifts the structural dynamics for the surviving plants in the subsequent year.
+
+\section{Computer Simulation Methodology}
+The simulation was built using the NetLogo programming environment. The grid consists of 50 agents (plants) endowed with substantial operating capital, mimicking the balance sheets of massive specialty chemical processing facilities. 
+
+Agents employ an algorithmic trading brain governed by a saturation function (resembling Michaelis-Menten kinetics), where their bidding `urgency` scales geometrically as the year-end compliance audit approaches. The matching engine executes institutional block trades by calculating the mathematical bottleneck between the buyer's capital limit, the seller's surplus, and the buyer's deficit.
+
+To trigger the SOC state, the simulation utilizes fixed "critical" parameters: a starting global cap of 800,000 units, an annual cap reduction rate of 5\%, and a harsh penalty tax that escalates by 8\% annually. Data was generated by running the simulation repeatedly until total market collapse, logging the exact size of bankruptcy events at the end of each 365-day cycle.
+
+\section{Analyses of Avalanches and Connectivity}
+Data logging over multiple temporal runs yielded hundreds of isolated bankruptcy events. A frequency distribution analysis was conducted to map the occurrence of avalanches against their magnitude (size). 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{linear_plot.png}
+    \caption{Frequency of bankruptcy events on a standard linear scale.}
+    \label{fig:linear}
+\end{figure}
+
+As shown in Figure \ref{fig:linear}, the vast majority of years pass with minimal turbulence (1 to 2 bankruptcies). However, extreme events where 5, 6, or 8 multi-million-dollar facilities fail simultaneously do occur. To test for scale invariance, the data was plotted on a logarithmic (Base 10) scale.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{log_log_plot.png}
+    \caption{Log-Log plot of avalanche frequencies demonstrating a power-law distribution.}
+    \label{fig:loglog}
+\end{figure}
+
+Figure \ref{fig:loglog} demonstrates a highly linear negative correlation on the log-log axes. A least-squares regression was applied to the transformed data, yielding the power-law equation:
+\begin{equation}
+    y = 798x^{-3.01}
+\end{equation}
+The fit is exceptionally robust, with a coefficient of determination ($R^2$) of 0.925. The steep scaling exponent ($\alpha = 3.01$) suggests a highly brutal market environment; while small failures are systemic background noise, massive grid-wiping events are rare but structurally inevitable.
+
+This power law is a direct result of the system's \textbf{connectivity}. In a disconnected market, a single factory default would be an isolated statistical anomaly, resulting in a standard Gaussian (bell-curve) distribution. However, because the plants share a finite, shrinking pool of liquidity, the distress of one operator algorithmically drives up the cost of survival for the rest, initiating a cascading chain reaction.
+
+\section{Failure of Gaussian Risk Models in Critical Markets}
+
+Traditional financial risk models frequently rely on the Normal Distribution (Gaussian statistics) to predict the probability of adverse market events. To demonstrate the structural inadequacy of Gaussian modeling in interconnected systems, we derived the standard parameters from our frequency data ($N = 625$, $\mu = 1.60$, $\sigma = 0.965$) and superimposed a Normal Distribution onto our observed Power Law model.
+
+Because the simulation yields discrete integer values (e.g., exactly 1 or 2 bankruptcies), the expected frequency $E(x)$ for a continuous Normal Distribution must be calculated by integrating the Probability Density Function (PDF) over a bin width of 1, centered at $x$:
+\begin{equation}
+E(x) = N \int_{x-0.5}^{x+0.5} \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(t-\mu)^2}{2\sigma^2}} dt
+\end{equation}
+
+Table \ref{tab:integral_calc} details the results of this integration compared to the actual experimental frequencies generated by the simulation.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Avalanche Size ($x$)} & \textbf{Integral Bounds} & \textbf{Expected Frequency (Gaussian)} & \textbf{Observed Freq.} \\ \midrule
+1 & $\int_{0.5}^{1.5}$ & 207.23 & \textbf{396} \\
+2 & $\int_{1.5}^{2.5}$ & 228.60 & \textbf{131} \\
+3 & $\int_{2.5}^{3.5}$ & 94.39 & \textbf{64} \\
+4 & $\int_{3.5}^{4.5}$ & 14.47 & \textbf{25} \\
+5 & $\int_{4.5}^{5.5}$ & 0.81 & \textbf{6} \\
+6 & $\int_{5.5}^{6.5}$ & 0.016 & \textbf{2} \\
+7 & $\int_{6.5}^{7.5}$ & $0.0001$ & \textbf{0} \\
+8 & $\int_{7.5}^{8.5}$ & $0.0000003$ & \textbf{1} \\ \bottomrule
+\end{tabular}
+\vspace{0.2cm}
+\caption{Expected event frequencies calculated via Gaussian integration versus actual algorithmic market data.}
+\label{tab:integral_calc}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{power_law_vs_integrated_bell.png}
+    \caption{Superimposition of the integrated Normal Distribution (dashed blue) against the Power Law model (solid red). The visual divergence at $x \geq 4$ illustrates the "Fat Tail" characteristic of the critical state.}
+    \label{fig:bell_vs_power}
+\end{figure}
+
+As visibly demonstrated in Figure \ref{fig:bell_vs_power} and Table \ref{tab:integral_calc}, the Gaussian model is fatally flawed when applied to this connected market. Because the mean is 1.6, the Gaussian integral incorrectly predicts that an avalanche of size 2 is the most probable event. More critically, the Gaussian curve effectively hits zero by size 5. 
+
+For an avalanche of size 8, the integrated probability under a Normal distribution yields an expected frequency of $3 \times 10^{-7}$. To observe a single size 8 event organically under these statistics, the simulation would require over 3.3 million iterations. However, our algorithmic matching engine generated this event within just 625 runs. This massive discrepancy proves the existence of a "Fat Tail," confirming that extreme cascading defaults are a systemic inevitability rather than statistical anomalies.
+
+
+
+\section{Commentary on the Self-Organized Critical State}
+The simulation successfully demonstrates that heavily regulated carbon markets naturally self-organize into a critical state. The system is permanently suspended between order and chaos, driven by two opposing forces. The constant 5\% reduction in global supply acts as the \textbf{slow driving force}, continuously building immense systemic tension. The cascading bankruptcies act as the \textbf{fast relaxation mechanism}, wiping out the dirtiest operators and temporarily relieving the demand pressure for the survivors.
+
+The straight line observed in the log-log plot proves that this market has no "characteristic scale." The exact same local market dynamics—a lack of cash and a shortage of carbon credits—that cause a single, isolated plant to fail on a Tuesday are identical to the mechanisms that align to wipe out 15\% of the grid simultaneously. In such a critically organized market, extreme systemic shocks are not outliers; they are mathematically guaranteed eventualities of the system's architecture.
+
+\section{Acknowledgments \& Prompts Used}
+\textbf{Acknowledgments:} 
+ The author acknowledges the use of the Gemini large language model for architectural assistance with the NetLogo block-trading algorithms, as well as assistance in structuring the theoretical framework of this manuscript. The author also thanks Professor Rajesh Khanna of IIT Delhi as the idea of simulating carbon credits market cycles was inspired from his lecture slides on "Complexity Science".
+
+\vspace{0.3cm}
+\textbf{List of few of the prompts used:}
+\begin{itemize}
+    \item "give me realistic estimates for penalty tax per ton based on my other assumed values"
+    \item "how much should be total credits available at start"
+    \item "why is everything turning red in the first year itself"
+    \item "I need the plants that die to be physically removed from the screen"
+    \item "how do i create a plot and plot of what should i create"
+    \item "How to incorporate the power law model"
+    \item "How does the straight line prove that there is no avalanche size and also to generate the data..."
+    \item "prepare for me a lovely visual plot on normal and log log axis and then fit the log log plot with a linear line"
+\end{itemize}
+
+\appendix
+
+\section{Raw Simulation Data: Avalanche Frequency}
+The following table contains the aggregated raw frequency distribution data generated by the Cap-and-Trade simulation over multiple runs. This data was utilized to calculate the logarithmic transformations and the resulting power-law scaling exponent ($\alpha = 3.01$). 
+
+Zero-frequency events (e.g., exactly 7 or 9 simultaneous bankruptcies) are omitted from this table as they cannot be plotted on a logarithmic scale.
+
+\vspace{0.5cm}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Avalanche Size (No. of Bankruptcies)} & \textbf{Frequency} \\
+\hline
+1 & 396 \\
+2 & 131 \\
+3 & 64 \\
+4 & 25 \\
+5 & 6 \\
+6 & 2 \\
+8 & 1 \\
+\hline
+\end{tabular}
+\caption{Aggregated frequency distribution of year-end bankruptcy events.}
+\label{tab:raw_data}
+\end{table}
+
+\end{document}
